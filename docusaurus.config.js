@@ -86,7 +86,7 @@ const config = {
           title: 'Toolbox Portal',
           logo: {
             alt: 'Toolbox Logo',
-            src: 'img/logo.svg',
+            src: 'img/logo1.png',
           },
           items: [
             {

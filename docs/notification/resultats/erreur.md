@@ -3,7 +3,7 @@ id: erreur
 title: Code d'erreur
 ---
 
-### 2. Codes d'erreur
+### Codes d'erreur
 
 Quand un problème est détecté, le résultat contient un code d'erreur. Il permet à l'application de réagir sans analyser les messages techniques des fournisseurs.
 

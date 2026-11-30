@@ -3,7 +3,7 @@ id: reading-results
 title: Reading results
 ---
 
-### 4.7 Lecture des résultats
+### Lecture des résultats
 
 Parcourez la liste retournée et réagissez selon le statut :
 

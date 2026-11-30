@@ -12,6 +12,22 @@ title: Installation & Configuration
 - pour le SMS : un compte Africa's Talking et une clé API.
 
 
+:::info
+
+Les exemples présentés dans cette documentation utilisent Gmail SMTP et Africa's Talking Sandbox afin de faciliter les tests et la compréhension.
+
+La configuration réelle dépend de votre environnement et des fournisseurs utilisés. Vous pouvez par exemple utiliser :
+
+- Gmail SMTP ;
+- Microsoft 365 ;
+- un serveur SMTP d'entreprise ;
+- Africa's Talking Sandbox ;
+- Africa's Talking Production.
+
+Adaptez toujours les paramètres à votre environnement cible.
+
+:::
+
 ## 2. Récupération et compilation du Toolbox
 
 Commencez par récupérer le code source du projet :

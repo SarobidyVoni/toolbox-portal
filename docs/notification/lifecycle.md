@@ -1,6 +1,6 @@
 ---
 id: lifecycle
-title: Lifecycle
+title: Cycle de vie
 ---
 
 

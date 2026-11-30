@@ -1,5 +1,7 @@
 // @ts-check
 
+import config from './docusaurus.config';
+
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 /**
@@ -37,11 +39,20 @@ const sidebars = {
       label: '🔔 Notification',
       collapsed: false,
       items: [
-        'notification/introduction',
-
         {
           type: 'category',
-          label: 'Architecture',
+          label: '📖 Introduction',
+          collapsed: false,
+          items: [
+            'notification/introduction',
+            'notification/quick-start',
+          ],
+        },
+
+        // Comprendre le produit
+        {
+          type: 'category',
+          label: '🏗️ Architecture',
           collapsed: true,
           items: [
             'notification/architecture',
@@ -49,20 +60,23 @@ const sidebars = {
           ],
         },
 
+        // Installer et configurer
         {
           type: 'category',
-          label: 'Configuration',
+          label: '⚙️ Configuration',
           collapsed: true,
           items: [
             'notification/configuration/installation',
             'notification/configuration/email-config',
             'notification/configuration/sms-config',
+            'notification/configuration/localisation',
           ],
         },
 
-       {
+        // Cas d'usage
+        {
           type: 'category',
-          label: 'Utilisation',
+          label: '📨 Envoi de notifications',
           collapsed: true,
           items: [
             'notification/usage/notification-structure',
@@ -75,22 +89,41 @@ const sidebars = {
           ],
         },
 
+        // Gestion des erreurs
         {
           type: 'category',
-          label: 'Results & Errors',
+          label: '📊 Résultats et erreurs',
           collapsed: true,
           items: [
+            'notification/resultats/statut',
             'notification/resultats/erreur',
             'notification/resultats/limite',
-            'notification/resultats/statut',
           ],
         },
 
-        'notification/extension',
-        'notification/faq',
+        // Extension
+        {
+          type: 'category',
+          label: '🧩 Extension',
+          collapsed: true,
+          items: [
+            'notification/extension',
+          ],
+        },
+
+        // FAQ
+        {
+          type: 'category',
+          label: '❓ FAQ',
+          collapsed: true,
+          items: [
+            'notification/faq',
+          ],
+        },
       ],
     },
   ],
 };
+
 
 export default sidebars;

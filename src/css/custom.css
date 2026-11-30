@@ -5,6 +5,10 @@
  */
 
 /* You can override the default Infima variables here. */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+
 :root {
   --ifm-color-primary: #2e8555;
   --ifm-color-primary-dark: #29784c;
@@ -14,6 +18,7 @@
   --ifm-color-primary-lighter: #359962;
   --ifm-color-primary-lightest: #3cad6e;
   --ifm-code-font-size: 95%;
+  --ifm-font-family-base: Inter, sans-serif;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
 }
 
@@ -28,3 +33,35 @@
   --ifm-color-primary-lightest: #4fddbf;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
 }
+
+/* FAQ - Style vert clair */
+details {
+  background-color: #f0f9f2;
+  border: 1px solid #d4ead9;
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin-bottom: 12px;
+  transition: all 0.2s ease;
+}
+
+details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #245c38;
+}
+
+details:hover {
+  border-color: #80bd91;
+}
+
+details[open] {
+  background-color: #f8fdf9;
+  border-color: #71d68e;
+}
+
+details[open] summary {
+  color: #168044;
+  margin-bottom: 12px;
+}
+
+

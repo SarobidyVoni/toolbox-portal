@@ -10,9 +10,7 @@ Il suffit d'appeler `recipient(...)` plusieurs fois. Cela fonctionne pour les em
 ```java
 Notification notification = Notification.builder()
         .channel(Channel.EMAIL)
-        .recipient("user1@example.com")
-        .recipient("user2@example.com")
-        .recipient("user3@example.com")
+        .recipients("user1@example.com" , "user2@example.com", "user3@example.com")
         .subject("Information")
         .content("Message de démonstration.")
         .build();

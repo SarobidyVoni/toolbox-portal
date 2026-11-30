@@ -3,44 +3,56 @@ id: introduction
 title: Introduction
 ---
 
-### 1. Présentation et objectifs
+# Toolbox Notification
 
-Dans beaucoup de projets, l'envoi d'emails et de SMS est codé directement dans l'application. Chaque équipe réécrit sa propre logique d'envoi, sa propre configuration et sa propre gestion des erreurs. Résultat : 
-- du **code dupliqué** , 
-- des **comportements qui diffèrent** d'un projet à l'autre, 
-- des **corrections** à répéter partout.
+Toolbox Notification est une bibliothèque Java 17 / Spring Boot (indépendamment de la version utilisée ) permettant d'envoyer des notifications **Email** et **SMS** via une API unique.
 
-Toolbox Notification répond à ce problème. L'application construit une notification, la transmet au service, et récupère les résultats :
+:::tip Compatible
 
-```java
-List<NotificationResult> results = notificationService.send(notification);
-```
+- Java 17  
+- Spring Boot (indépendament de la version ) 
+- SMTP (Email)  
+- Africa's Talking (SMS) 
 
-Le choix du canal, le traitement des variables et la communication avec les fournisseurs sont gérés par la bibliothèque. Vous n'avez à manipuler directement ni serveur SMTP ni API SMS.
-
-L'objectif est de proposer une solution simple à intégrer, réutilisable d'une application à l'autre, cohérente dans son comportement et facile à étendre.
-
-### 2. Fonctionnalités principales et canaux disponibles
-Toolbox Notification propose une API commune pour deux canaux :
-
-- **EMAIL** : envoi via SMTP ;
-- **SMS** : envoi via Africa's Talking.
-
-
-Une notification est toujours associée à un seul canal. Pour envoyer un email et un SMS, il faut donc créer deux notifications.
-
-La bibliothèque permet de :
-
-- envoyer des emails via SMTP (validé avec Gmail) ;
-- envoyer des SMS via Africa's Talking ;
-- insérer des variables dans le sujet et le contenu (`${nom}`, `${numero}`...) ;
-- envoyer à un ou plusieurs destinataires ;
-- joindre des fichiers aux emails ;
-- obtenir un résultat individuel par destinataire ;
-- s'intégrer automatiquement à Spring Boot grâce à un Starter.
-
-:::info
-Un statut `SUCCESS` signifie que le fournisseur a **accepté** la demande d'envoi. Il ne garantit pas que le message est arrivé chez le destinataire. Voir la section [5.1](../toolbox-notification.md#51-statuts).
 :::
 
----
+## Pourquoi utiliser Toolbox Notification ?
+
+Dans de nombreux projets, la logique d'envoi d'emails et de SMS est développée directement dans l'application, ce qui entraîne souvent :
+
+- du code dupliqué ;
+- des configurations spécifiques à chaque projet ;
+- une maintenance plus complexe.
+
+Toolbox Notification centralise cette logique et fournit une API commune pour l'envoi de notifications.
+
+## Fonctionnalités principales
+
+-  Envoi d'emails via SMTP
+-  Envoi de SMS via Africa's Talking par exemple
+-  Variables et templates
+-  Pièces jointes
+-  Destinataires multiples
+-  Résultats détaillés par destinataire
+-  Intégration Spring Boot
+
+## Exemple rapide
+
+```java
+List<NotificationResult> results =
+        notificationService.send(notification);
+```
+
+## Cette documentation couvre
+
+- le démarrage rapide ;
+- l'architecture de la bibliothèque ;
+- la configuration Email et SMS ;
+- l'envoi de notifications ;
+- l'exploitation des résultats d'envoi.
+
+:::info
+
+Un statut `SUCCESS` indique que le fournisseur a accepté la demande d'envoi. Il ne garantit pas la réception effective du message.
+
+:::

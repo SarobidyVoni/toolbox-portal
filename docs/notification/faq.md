@@ -1,111 +1,111 @@
+
 ---
 id: faq
 title: FAQ
 ---
 
-> ❓ **Pourquoi ai-je un statut `SUCCESS` mais aucun email reçu ?**
+# Questions fréquentes
 
-`SUCCESS` signifie que le serveur SMTP a accepté la demande d'envoi.
+Retrouvez les réponses aux questions les plus courantes
+concernant Toolbox Notification.
 
-Cela ne garantit pas que le message a déjà été reçu par le destinataire. La livraison dépend ensuite du serveur de destination, des filtres anti-spam, d'une éventuelle quarantaine ou d'une boîte mail saturée.
+<details>
+  <summary>Pourquoi ai-je un statut `SUCCESS` mais aucun email reçu ?</summary>
 
-Pensez à vérifier le dossier des courriers indésirables.
+  `SUCCESS` signifie que le serveur SMTP a accepté la demande d'envoi.
 
----
+  Cela ne garantit pas que le message a déjà été reçu par le destinataire. La livraison dépend ensuite du serveur de destination, des filtres anti-spam, d'une éventuelle quarantaine ou d'une boîte mail saturée.
 
-> ❓ **Pourquoi ai-je un statut `SUCCESS` mais aucun SMS reçu ?**
+  Pensez à vérifier le dossier des courriers indésirables.
 
-Le fournisseur SMS a accepté la demande d'envoi, mais la livraison finale dépend de la passerelle SMS et du réseau mobile.
+</details>
 
-Lors de nos tests avec Africa's Talking Sandbox, les requêtes étaient correctement acceptées par la plateforme sans être nécessairement délivrées sur un numéro malgache réel.
+<details>
+  <summary>Pourquoi ai-je un statut `SUCCESS` mais aucun SMS reçu ?</summary>
 
-La Sandbox permet de valider l'intégration technique mais ne garantit pas la réception effective du SMS.
+  Le fournisseur SMS a accepté la demande d'envoi, mais la livraison finale dépend de la passerelle SMS et du réseau mobile.
 
----
+  Lors de nos tests avec Africa's Talking Sandbox, les requêtes étaient correctement acceptées par la plateforme sans être nécessairement délivrées sur un numéro malgache réel.
 
-> ❓ **Pourquoi une `TemplateException` est-elle levée ?**
+  La Sandbox permet de valider l'intégration technique mais ne garantit pas la réception effective du SMS.
 
-Une variable utilisée dans le sujet ou le contenu n'a pas de valeur correspondante dans les métadonnées.
+</details>
 
-Exemple :
+<details>
+  <summary>Pourquoi une `TemplateException` est-elle levée ?</summary>
 
-```java
-.content("Bonjour ${nom}")
-```
+  Une variable utilisée dans le sujet ou le contenu n'a pas de valeur correspondante dans les métadonnées.
 
-sans :
+  Exemple :
 
-```java
-.metadata("nom", "Rakoto")
-```
+  ```java
+  .content("Bonjour ${nom}")
+  ```
 
-Dans ce cas, Toolbox bloque l'envoi avant toute tentative de transmission.
+  Sans :
 
----
+  ```java
+  .metadata("nom", "Rakoto")
+  ```
 
-> ❓ **Pourquoi aucun provider n'est-il trouvé ?**
+  Dans ce cas, Toolbox bloque l'envoi avant toute tentative de transmission.
 
-Cette erreur apparaît lorsqu'aucun fournisseur n'est enregistré pour le canal demandé.
+</details>
 
-Les causes les plus fréquentes sont :
+<details>
+  <summary>Pourquoi aucun provider n'est-il trouvé ?</summary>
 
-- le module Email ou SMS n'est pas présent dans les dépendances Maven ;
-- le provider n'est pas configuré ;
-- la configuration du provider est incomplète ou invalide.
+  Cette erreur apparaît lorsqu'aucun fournisseur n'est enregistré pour le canal demandé.
 
----
+  Les causes les plus fréquentes sont :
 
-> ❓ **Peut-on envoyer un email et un SMS avec une seule notification ?**
+  - Le module Email ou SMS est absent des dépendances Maven.
+  - Le provider n'est pas configuré.
+  - La configuration est incomplète ou invalide.
 
-Non.
+</details>
 
-Une notification est associée à un seul canal.
+<details>
+  <summary>Peut-on envoyer un email et un SMS avec une seule notification ?</summary>
 
-Pour envoyer un Email et un SMS, il faut construire deux notifications distinctes.
+  Non. Une notification est associée à un seul canal.
 
----
+  Pour envoyer un Email et un SMS, il faut construire deux notifications distinctes.
 
-> ❓ **Les pièces jointes sont-elles supportées pour les SMS ?**
+</details>
 
-Non.
+<details>
+  <summary>Les pièces jointes sont-elles supportées pour les SMS ?</summary>
 
-Les pièces jointes sont réservées au canal Email.
+  Non. Les pièces jointes sont réservées au canal Email.
 
-Toute tentative d'ajouter une pièce jointe à une notification SMS provoque une erreur lors de la construction de la notification.
+  Toute tentative d'ajouter une pièce jointe à une notification SMS provoque une erreur lors de la construction de la notification.
 
----
+</details>
 
-> ❓ **Peut-on utiliser plusieurs destinataires ?**
+<details>
+  <summary>Peut-on utiliser plusieurs destinataires ?</summary>
 
-Oui.
+  Oui. Les canaux Email et SMS supportent plusieurs destinataires.
 
-Les canaux Email et SMS supportent plusieurs destinataires.
+  Un résultat est retourné pour chaque destinataire.
 
-Un résultat est retourné pour chaque destinataire.
+</details>
 
----
+<details>
+  <summary>Toolbox conserve-t-il un historique des envois ?</summary>
 
-> ❓ **Toolbox conserve-t-il un historique des envois ?**
+  Non. Le Toolbox ne stocke aucun historique, aucune notification, aucun template et aucune trace des envois.
 
-Non.
+  Si un historique est nécessaire, l'application consommatrice doit stocker les `NotificationResult`.
 
-Le Toolbox ne stocke :
+</details>
 
-- aucun historique ;
-- aucune notification ;
-- aucun template ;
-- aucune trace des envois.
+<details>
+  <summary>Toolbox effectue-t-il des retries automatiques ?</summary>
 
-Si un historique est nécessaire, l'application consommatrice doit stocker les `NotificationResult`.
+  Non. Chaque notification est envoyée une seule fois.
 
----
+  Les éventuels mécanismes de retry restent sous la responsabilité de l'application qui utilise Toolbox Notification.
 
-> ❓ **Toolbox effectue-t-il des retries automatiques ?**
-
-Non.
-
-Chaque notification est envoyée une seule fois.
-
-Les éventuels mécanismes de retry restent sous la responsabilité de l'application qui utilise Toolbox Notification.
-
----
+</details>
