@@ -3,7 +3,7 @@ id: email-config
 title: Configuration mail
 ---
 
-### 3.4 Configuration Email
+### Configuration du provider Email
 
 Toolbox Notification utilise un provider SMTP pour l'envoi des emails.
 

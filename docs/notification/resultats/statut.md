@@ -5,7 +5,7 @@ title: Statut et réponses du backend
 
 Chaque envoi produit un `NotificationResult` par destinataire. Il indique si le fournisseur a accepté la demande, l'a refusée, ou si l'issue reste incertaine.
 
-### 1. Statuts
+### Statuts
 
 Le statut est porté par l'énumération `NotificationStatus`.
 

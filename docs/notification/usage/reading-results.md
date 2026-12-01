@@ -1,6 +1,6 @@
 ---
 id: reading-results
-title: Reading results
+title: Résultats
 ---
 
 ### Lecture des résultats

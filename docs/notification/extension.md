@@ -5,7 +5,7 @@ title: Extension
 
 Dans la plupart des cas, les fournisseurs fournis par la bibliothèque suffisent. Si vous devez brancher une passerelle spécifique ou un système interne, vous pouvez écrire votre propre fournisseur.
 
-### 6.1 Provider personnalisé
+### 1. Provider personnalisé
 
 Un provider est le composant qui réalise l'envoi réel pour un canal. Il implémente l'interface `NotificationProvider` :
 
@@ -39,7 +39,7 @@ Votre provider doit respecter ces règles :
 - ne jamais retourner `null` ;
 - utiliser uniquement les statuts `SUCCESS`, `FAILURE` ou `UNKNOWN`.
 
-### 6.2 Sélection des providers
+### 2. Sélection des providers
 
 Le choix du fournisseur est automatique : un email utilise le provider Email, un SMS le provider SMS.
 

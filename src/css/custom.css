@@ -64,4 +64,99 @@ details[open] summary {
   margin-bottom: 12px;
 }
 
+.navbar__logo img {
+  height: 43px;
+}
 
+.navbar__items {
+  margin-left: 1.75rem;
+}
+
+.footer__link-item[href*="github"]::before {
+  content: "";
+  font-size: 1rem;
+  margin-right: 8px;
+}
+
+.theme-doc-toc-desktop {
+  display: none !important;
+}
+
+/* FOOTER TOOLBOX */
+
+.footer {
+  background: #17232c;
+  padding: 3rem 0 1.5rem;
+}
+
+.footer__title {
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.footer__link-item {
+  color: #bdcbd2;
+  transition: color 0.2s ease;
+}
+
+.footer__link-item:hover {
+  color: #0c8040;
+  text-decoration: none;
+}
+
+/* Titres des colonnes */
+.footer__col .footer__title {
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+/* Liens avec icônes */
+/* Icône GitLab */
+.footer__col:first-child .footer__link-item:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 35px;
+  height: 35px;
+  margin-right: 9px;
+  vertical-align: -3px;
+  background-color: #ffffff;
+  -webkit-mask: url("https://cdn.simpleicons.org/gitlab") center / contain no-repeat;
+  mask: url("https://cdn.simpleicons.org/gitlab") center / contain no-repeat;
+}
+
+.footer__col:nth-child(2) .footer__link-item::before {
+  content: "›";
+  margin-right: 9px;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+/* Présentation de la marque */
+.footer-brand {
+  margin: 0 auto 25px;
+  text-align: center;
+}
+
+.footer-brand-title {
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.footer-brand p {
+  color: #bdcbd2;
+  font-size: 0.9rem;
+}
+
+/* Mentions légales */
+.footer-legal {
+  border-top: 1px solid #40505a;
+  padding-top: 20px;
+  color: #93a3ad;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  text-align: center;
+}

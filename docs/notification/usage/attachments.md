@@ -3,7 +3,7 @@ id: attachments
 title: Pièces jointes
 ---
 
-### 4.5 Pièces jointes
+### Envoi des pièces jointes
 
 Une pièce jointe se crée à partir d'un nom, d'un type MIME et du contenu du fichier :
 

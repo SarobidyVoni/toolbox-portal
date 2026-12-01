@@ -100,47 +100,54 @@ const config = {
             },
           ],
         },
+     
       footer: {
         style: 'dark',
+
         links: [
           {
-            title: 'Docs',
+            title: 'PROJET',
             items: [
               {
-                label: 'Tutorial',
-                to: '/docs/toolbox-notification',
+                label: 'Dépôt Gitlab',
+                href: 'https://repository.pulse.mg/gitlab/toolbox-notification.git',
+              },
+              {
+                label: 'Signaler un problème',
+                href: 'https://repository.pulse.mg/gitlab/toolbox-notification.git/issues',
               },
             ],
           },
           {
-            title: 'Community',
+            title: 'RESSOURCES',
             items: [
               {
-                label: 'Stack Overflow',
-                href: 'https://stackoverflow.com/questions/tagged/docusaurus',
+                label: 'Documentation',
+                to: '/docs/notification/introduction',
               },
-              {
-                label: 'Discord',
-                href: 'https://discordapp.com/invite/docusaurus',
-              },
-              {
-                label: 'X',
-                href: 'https://x.com/docusaurus',
-              },
-            ],
-          },
-          {
-            title: 'More',
-            items: [
-              {
-                label: 'Blog',
-                to: '/blog',
-              }
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
+
+        copyright: `
+          <div class="footer-brand">
+            <div class="footer-brand-title">Toolbox Portal</div>
+            <p>
+              La documentation technique des bibliothèques Toolbox développées par Pulse.
+            </p>
+          </div>
+
+          <div class="footer-legal">
+            © ${new Date().getFullYear()} Pulse. Tous droits réservés.
+            <br />
+            Java™ et OpenJDK™ sont des marques d'Oracle et/ou de ses affiliés.
+            Spring Boot® est une marque de VMware LLC et/ou de ses affiliés.
+            <br />
+            Les autres noms de produits, marques et logos appartiennent à leurs propriétaires respectifs.
+          </div>
+        `,
       },
+
       prism: {
         theme: prismThemes.github,
         darkTheme: prismThemes.dracula,

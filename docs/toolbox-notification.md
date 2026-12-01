@@ -55,7 +55,7 @@ Langues actuellement disponibles :
 
 ## Commencer avec Toolbox Notification
 
-Toolbox Notification est une bibliothèque Java 17 pour Spring Boot 3 permettant de centraliser l’envoi d’emails et de SMS à travers une API unique.
+Toolbox Notification est une bibliothèque Java 17 pour Spring Boot  permettant de centraliser l’envoi d’emails et de SMS à travers une API unique.
 
 Elle permet notamment de :
 

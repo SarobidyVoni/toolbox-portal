@@ -3,8 +3,6 @@ id: limite
 title: Limites actuelles
 ---
 
-### Limites connues
-
 La version actuelle ne fournit pas :
 
 - de persistance des notifications ;

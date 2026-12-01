@@ -3,7 +3,7 @@ id: multiple-recipients
 title: Multiple destinataires
 ---
 
-### Plusieurs destinataires
+### Cas de plusieurs destinataires
 
 Il suffit d'appeler `recipient(...)` plusieurs fois. Cela fonctionne pour les emails comme pour les SMS :
 

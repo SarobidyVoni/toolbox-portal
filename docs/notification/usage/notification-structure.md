@@ -3,7 +3,7 @@ id: notification-structure
 title: Strucuture des notifications
 ---
 
-### 4.1 Structure d'une notification
+### Structure d'une notification
 
 La classe `Notification` est l'objet central de la bibliothèque. Elle se construit avec un builder :
 

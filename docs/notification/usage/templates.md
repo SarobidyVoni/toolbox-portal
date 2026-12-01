@@ -4,7 +4,7 @@ title: Variable et Template
 ---
 
 
-### 4.4 Variables et templates
+### Utilisation des variables
 
 Le sujet et le contenu acceptent des variables au format `${nom}`. Leurs valeurs sont fournies via `metadata` :
 

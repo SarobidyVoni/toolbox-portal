@@ -3,7 +3,7 @@ id: sms-config
 title: Configuration sms
 ---
 
-### 3.5 Configuration SMS
+### Configuration du provider SMS
 
 ```yaml
 toolbox:

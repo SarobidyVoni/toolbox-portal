@@ -30,6 +30,21 @@ Avant de commencer, assurez-vous de disposer de :
 
 ---
 
+## Récupération et compilation du Toolbox
+
+Commencez par récupérer le code source du projet :
+
+```bash
+git clone https://repository.pulse.mg/gitlab/toolbox-notification.git
+```
+
+Positionnez-vous à la racine du projet puis exécutez :
+
+```bash
+mvn clean install
+```
+
+
 ## Ajouter les dépendances
 
 Ajoutez le Starter et le module Email :
