@@ -5,7 +5,7 @@ title: Multiple destinataires
 
 ### Cas de plusieurs destinataires
 
-Il suffit d'appeler `recipient(...)` plusieurs fois. Cela fonctionne pour les emails comme pour les SMS :
+recipients(...) permet de renseigner plusieurs destinataires en une seule instruction. Un résultat sera retourné pour chaque destinataire.
 
 ```java
 Notification notification = Notification.builder()

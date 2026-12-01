@@ -3,82 +3,93 @@ id: installation
 title: Installation & Configuration
 ---
 
-### 1. Prérequis
+## Prerequisites
 
-- Java 17 ou supérieur ;
-- Spring Boot ( indépendamment de la version ) ;
-- Maven ;
-- pour l'email : un serveur SMTP (Gmail, par exemple) ;
-- pour le SMS : un compte Africa's Talking et une clé API.
+Before you begin, make sure you have:
 
+- Java 17 or later;
+- Spring Boot (regardless of the version used);
+- Maven;
+- for Email delivery: an SMTP server (for example, Gmail);
+- for SMS delivery: an Africa's Talking account and API key.
 
 :::info
 
-Les exemples présentés dans cette documentation utilisent Gmail SMTP et Africa's Talking Sandbox afin de faciliter les tests et la compréhension.
+The examples used throughout this documentation rely on Gmail SMTP and Africa's Talking Sandbox to simplify testing and understanding.
 
-La configuration réelle dépend de votre environnement et des fournisseurs utilisés. Vous pouvez par exemple utiliser :
+Actual configuration depends on your environment and the providers used. For example:
 
-- Gmail SMTP ;
-- Microsoft 365 ;
-- un serveur SMTP d'entreprise ;
-- Africa's Talking Sandbox ;
+- Gmail SMTP;
+- Microsoft 365;
+- a corporate SMTP server;
+- Africa's Talking Sandbox;
 - Africa's Talking Production.
 
-Adaptez toujours les paramètres à votre environnement cible.
+Always adapt the configuration to your target environment.
 
 :::
 
-## 2. Récupération et compilation du Toolbox
+---
 
-Commencez par récupérer le code source du projet :
+## Retrieve and Build Toolbox Notification
+
+Start by cloning the project source code:
 
 ```bash
 git clone https://repository.pulse.mg/gitlab/toolbox-notification.git
 ```
 
-Positionnez-vous à la racine du projet puis exécutez :
+Move to the project root directory and run:
 
 ```bash
 mvn clean install
 ```
 
-Cette commande :
+This command:
 
-- compile tous les modules ;
-- génère les JAR ;
-- installe les artefacts dans le dépôt Maven local (`~/.m2/repository`).
+- compiles all modules;
+- generates the JAR files;
+- installs the artifacts into the local Maven repository (`~/.m2/repository`).
 
-Une fois cette étape terminée, les modules du Toolbox peuvent être utilisés comme dépendances dans une autre application.
+Once completed, the Toolbox modules can be used as dependencies in other applications.
 
 ---
 
-## 3. Intégration dans une application Spring Boot
-Créez ou utilisez une application Spring Boot puis ajoutez les dépendances nécessaires.
+## Integrating with a Spring Boot Application
 
-## 4. Dépendances Maven
+Create or use an existing Spring Boot application and add the required dependencies.
 
-Ajoutez le Starter, puis les modules correspondant aux canaux que vous utilisez.
+---
+
+## Maven Dependencies
+
+Add the Starter module first, then the channel-specific modules required by your application.
 
 :::note
-Les coordonnées ci-dessous (`groupId`, version) sont indicatives. Remplacez-les par celles de votre dépôt Maven interne.
+
+The coordinates below (`groupId`, version) are provided as examples. Replace them with the values used by your internal Maven repository.
+
 :::
 
 ```xml
-<!-- Starter Spring Boot -->
+<!-- Spring Boot Starter -->
+
 <dependency>
     <groupId>com.pulse.toolbox.notification</groupId>
     <artifactId>TOOLBOX-NOTIFICATION-STARTER</artifactId>
     <version>1.0.0-SNAPSHOT</version>
 </dependency>
 
-<!-- Canal Email -->
+<!-- Email Channel -->
+
 <dependency>
     <groupId>com.pulse.toolbox.notification</groupId>
     <artifactId>TOOLBOX-NOTIFICATION-EMAIL</artifactId>
     <version>1.0.0-SNAPSHOT</version>
 </dependency>
 
-<!-- Canal SMS -->
+<!-- SMS Channel -->
+
 <dependency>
     <groupId>com.pulse.toolbox.notification</groupId>
     <artifactId>TOOLBOX-NOTIFICATION-SMS</artifactId>
@@ -86,14 +97,19 @@ Les coordonnées ci-dessous (`groupId`, version) sont indicatives. Remplacez-les
 </dependency>
 ```
 
-Ne gardez que les modules utiles. Si le module d'un canal est absent et que vous envoyez une notification sur ce canal, aucun fournisseur ne sera trouvé et l'envoi échouera.
+Only keep the modules you actually need. If a channel module is missing and you send a notification on that channel, no provider will be found and the delivery will fail.
 
-## 5. Intégration Spring Boot
+---
 
-Le Starter fournit l'auto-configuration : il n'y a aucune annotation à ajouter. Une fois les dépendances présentes et la configuration renseignée, `NotificationService` est disponible en injection :
+## Spring Boot Integration
+
+The Starter module provides auto-configuration. No additional annotations are required.
+
+Once the dependencies are available and the configuration has been provided, `NotificationService` can be injected directly:
 
 ```java
 import com.pulse.toolbox.notification.core.service.NotificationService;
+
 import org.springframework.stereotype.Service;
 
 @Service
@@ -107,19 +123,26 @@ public class WelcomeService {
 }
 ```
 
+---
 
-## 6 Gestion des secrets
+## Secret Management
 
-Ne placez jamais de mots de passe ni de clés API en clair dans le dépôt. Les exemples ci-dessus utilisent des variables d'environnement (`${SMTP_USER}`, `${SMTP_PASSWORD}`, `${SMS_API_KEY}`) que Spring résout au démarrage :
+Never store passwords or API keys directly in your repository.
+
+The examples above rely on environment variables (`${SMTP_USER}`, `${SMTP_PASSWORD}`, `${SMS_API_KEY}`) that Spring resolves at startup:
 
 ```bash
-export SMTP_USER=notifications@exemple.com
-export SMTP_PASSWORD=mot-de-passe-application
-export SMS_API_KEY=votre-cle-api
+export SMTP_USER=notifications@example.com
+
+export SMTP_PASSWORD=application-password
+
+export SMS_API_KEY=your-api-key
 ```
 
-En production, préférez le mécanisme de secrets de votre plateforme (Kubernetes Secrets, coffre-fort, variables du pipeline CI/CD).
+In production environments, prefer the secret management capabilities provided by your platform (Kubernetes Secrets, Vault, CI/CD pipeline variables, etc.).
 
 :::warning
-Ne versionnez jamais un fichier contenant des identifiants réels. Ajoutez-le à votre `.gitignore`.
+
+Never commit files containing real credentials. Make sure they are excluded through `.gitignore`.
+
 :::

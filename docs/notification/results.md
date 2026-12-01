@@ -1,5 +1,0 @@
----
-id: results
-title: Résultat 
----
-

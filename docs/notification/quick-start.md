@@ -1,53 +1,54 @@
 ---
 id: quick-start
-title: Démarrage rapide
+title: Getting Started
 ---
 
-# 🚀 Démarrage rapide
+# 🚀 Getting Started
 
-Cette page vous guide de l'installation à votre premier envoi en quelques minutes.
+This guide walks you through the process from installation to your first notification in just a few minutes.
 
-À la fin de ce guide, vous aurez :
+By the end of this guide, you will have:
 
-✅ intégré Toolbox Notification dans une application Spring Boot ;
+✅ integrated Toolbox Notification into a Spring Boot application;
 
-✅ configuré un provider Email ;
+✅ configured an Email provider;
 
-✅ envoyé votre premier message ;
+✅ sent your first message;
 
-✅ récupéré le résultat de l'envoi.
-
----
-
-## Prérequis
-
-Avant de commencer, assurez-vous de disposer de :
-
-- Java 17 ou supérieur ;
-- Spring Boot ;
-- Maven ;
-- un serveur SMTP (Gmail, Microsoft 365 ou SMTP d'entreprise).
+✅ retrieved the delivery result.
 
 ---
 
-## Récupération et compilation du Toolbox
+## Prerequisites
 
-Commencez par récupérer le code source du projet :
+Before you begin, make sure you have:
+
+- Java 17 or later;
+- Spring Boot;
+- Maven;
+- an SMTP server (Gmail, Microsoft 365, or a corporate SMTP server).
+
+---
+
+## Retrieve and Build Toolbox Notification
+
+Start by cloning the project source code:
 
 ```bash
 git clone https://repository.pulse.mg/gitlab/toolbox-notification.git
 ```
 
-Positionnez-vous à la racine du projet puis exécutez :
+Move to the project root directory and run:
 
 ```bash
 mvn clean install
 ```
 
+---
 
-## Ajouter les dépendances
+## Add Dependencies
 
-Ajoutez le Starter et le module Email :
+Add the Starter and Email modules:
 
 ```xml
 <dependency>
@@ -65,9 +66,9 @@ Ajoutez le Starter et le module Email :
 
 ---
 
-## Configurer le provider Email
+## Configure the Email Provider
 
-Dans `application.yml` :
+In `application.yml`:
 
 ```yaml
 spring:
@@ -90,31 +91,31 @@ toolbox:
       from: ${SMTP_USER}
 ```
 
-:::tip Astuce
+:::tip Tip
 
-Pour Gmail, utilisez un **mot de passe d’application** plutôt que le mot de passe principal du compte.
+For Gmail, use an **Application Password** instead of your account password.
 
 :::
 
 ---
 
-## Créer une notification
+## Create a Notification
 
 ```java
 Notification notification =
         Notification.builder()
                 .channel(Channel.EMAIL)
                 .recipient("client@example.com")
-                .subject("Bienvenue")
-                .content("Bonjour et bienvenue sur notre plateforme.")
+                .subject("Welcome")
+                .content("Hello and welcome to our platform.")
                 .build();
 ```
 
 ---
 
-## Envoyer la notification
+## Send the Notification
 
-Injectez `NotificationService` :
+Inject `NotificationService`:
 
 ```java
 @Service
@@ -128,7 +129,7 @@ public class WelcomeService {
 }
 ```
 
-Puis effectuez l'envoi :
+Then send the notification:
 
 ```java
 List<NotificationResult> results =
@@ -137,7 +138,7 @@ List<NotificationResult> results =
 
 ---
 
-## Vérifier le résultat
+## Verify the Result
 
 ```java
 for (NotificationResult result : results) {
@@ -145,38 +146,38 @@ for (NotificationResult result : results) {
     switch (result.status()) {
 
         case SUCCESS ->
-                System.out.println("Notification acceptée");
+                System.out.println("Notification accepted");
 
         case FAILURE ->
-                System.out.println("Erreur : "
+                System.out.println("Error: "
                         + result.errorCode());
 
         case UNKNOWN ->
-                System.out.println("Résultat incertain");
+                System.out.println("Uncertain result");
     }
 }
 ```
 
 :::info
 
-Un statut `SUCCESS` indique que le fournisseur a accepté la demande d'envoi.
+A `SUCCESS` status indicates that the provider has accepted the delivery request.
 
-Il ne garantit pas que le message a été reçu ou lu par le destinataire.
+It does not guarantee that the message has been delivered or read by the recipient.
 
 :::
 
 ---
 
-## 🎉 Félicitations
+## 🎉 Congratulations
 
-Votre application est maintenant capable d'envoyer des notifications Email via Toolbox Notification.
+Your application is now able to send Email notifications using Toolbox Notification.
 
-### Étapes suivantes
+### Next Steps
 
--  Configurer un provider SMS
--  Envoyer un SMS
--  Utiliser des variables et templates
--  Ajouter des pièces jointes
--  Gérer plusieurs destinataires
+- Configure an SMS provider
+- Send an SMS
+- Use variables and templates
+- Add attachments
+- Manage multiple recipients
 
-👉 Continuez avec la section **Configuration** ou **Envoi de notifications** dans le menu de gauche.
+👉 Continue with the **Configuration** or **Sending Notifications** section in the left navigation menu.
