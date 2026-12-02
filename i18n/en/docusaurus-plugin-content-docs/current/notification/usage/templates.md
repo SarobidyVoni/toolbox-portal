@@ -8,6 +8,10 @@ title: Variables and Templates
 The subject and content support variables in the `${name}` format. Their values are provided through `metadata`:
 
 ```java
+import com.pulse.toolbox.notification.core.model.Channel;
+import com.pulse.toolbox.notification.core.model.Notification;
+
+
 Notification notification = Notification.builder()
         .channel(Channel.EMAIL)
         .recipient("client@example.com")

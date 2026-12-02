@@ -1,69 +1,190 @@
-# Welcome to Toolbox Portal
+---
+id: quick-start
+title: Prise en main rapide
+---
 
-Toolbox Portal centralizes the technical documentation of Toolbox libraries used across enterprise applications.
+# 🚀 Getting Started
 
-Whether you are discovering a library for the first time or looking for a specific feature, the portal is designed to help you quickly find the information you need.
+This guide walks you through the process from installation to your first notification in just a few minutes.
+
+By the end of this guide, you will have:
+
+✅ integrated Toolbox Notification into a Spring Boot application;
+
+✅ configured an Email provider;
+
+✅ sent your first message;
+
+✅ retrieved the delivery result.
 
 ---
 
-## Quick Start
+## Prerequisites
 
-### 1. Select a Toolbox
+Before you begin, make sure you have:
 
-Use the navigation bar at the top of the page to choose the library you want to explore.
-
-Examples:
-
-- Notification
-- Authentication
-- Audit
-- Security
-- Logging
-
-Each Toolbox has its own documentation space and navigation structure.
+- Java 17 or later;
+- Spring Boot;
+- Maven;
+- an SMTP server (Gmail, Microsoft 365, or a corporate SMTP server).
 
 ---
 
-### 2. Navigate through the documentation
+## Retrieve and Build Toolbox Notification
 
-Once a Toolbox has been selected, the sidebar displays the sections available for that library.
+Start by cloning the project source code:
 
-For example, for **Toolbox Notification**, you will find:
+```bash
+git clone https://repository.pulse.mg/gitlab/toolbox-notification.git
+```
 
-- Introduction
-- Features
-- Architecture
-- Configuration
-- Usage
-- Results and Errors
-- FAQ
+Move to the project root directory and run:
 
-The sidebar automatically adapts to the Toolbox currently being viewed.
+```bash
+mvn clean install
+```
 
 ---
 
-### 3. Change the language
+## Add Dependencies
 
-Use the language selector located in the upper-right corner to switch between available translations.
+Add the Starter and Email modules:
 
-Currently available languages:
+```xml
+<dependency>
+    <groupId>com.pulse.toolbox.notification</groupId>
+    <artifactId>TOOLBOX-NOTIFICATION-STARTER</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+</dependency>
 
-- French
-- English
+<dependency>
+    <groupId>com.pulse.toolbox.notification</groupId>
+    <artifactId>TOOLBOX-NOTIFICATION-EMAIL</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+</dependency>
+```
 
 ---
 
-## Getting Started with Toolbox Notification
+## Configure the Email Provider
 
-Toolbox Notification is a Java 17 library for Spring Boot that centralizes email and SMS delivery through a unified API.
+In `application.yml`:
 
-Key capabilities include:
+```yaml
+spring:
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${SMTP_USER}
+    password: ${SMTP_PASSWORD}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
 
-- sending emails through SMTP;
-- sending SMS messages through Africa's Talking;
-- using variables and templates;
-- attaching files to emails;
-- managing multiple recipients;
-- retrieving detailed delivery results for each recipient.
+toolbox:
+  notification:
+    email:
+      provider: smtp
+      from: ${SMTP_USER}
+```
 
-To get started, select **Notification** from the navigation bar and open the **Introduction** section.
+:::tip Tip
+
+For Gmail, use an **Application Password** instead of your account password.
+
+:::
+
+---
+
+## Create a Notification
+
+```java
+
+import com.pulse.toolbox.notification.core.model.Channel;
+import com.pulse.toolbox.notification.core.model.Notification;
+import com.pulse.toolbox.notification.core.service.NotificationService;
+import org.springframework.stereotype.Service;
+
+
+Notification notification =
+        Notification.builder()
+                .channel(Channel.EMAIL)
+                .recipient("client@example.com")
+                .subject("Welcome")
+                .content("Hello and welcome to our platform.")
+                .build();
+```
+
+---
+
+## Send the Notification
+
+Inject `NotificationService`:
+
+```java
+@Service
+public class WelcomeService {
+
+    private final NotificationService notificationService;
+
+    public WelcomeService(NotificationService notificationService) {
+        this.notificationService = notificationService;
+    }
+}
+```
+
+Then send the notification:
+
+```java
+List<NotificationResult> results =
+        notificationService.send(notification);
+```
+
+---
+
+## Verify the Result
+
+```java
+for (NotificationResult result : results) {
+
+    switch (result.status()) {
+
+        case SUCCESS ->
+                System.out.println("Notification accepted");
+
+        case FAILURE ->
+                System.out.println("Error: "
+                        + result.errorCode());
+
+        case UNKNOWN ->
+                System.out.println("Uncertain result");
+    }
+}
+```
+
+:::info
+
+A `SUCCESS` status indicates that the provider has accepted the delivery request.
+
+It does not guarantee that the message has been delivered or read by the recipient.
+
+:::
+
+---
+
+## 🎉 Congratulations
+
+Your application is now able to send Email notifications using Toolbox Notification.
+
+### Next Steps
+
+- Configure an SMS provider
+- Send an SMS
+- Use variables and templates
+- Add attachments
+- Manage multiple recipients
+
+👉 Continue with the **Configuration** or **Sending Notifications** section in the left navigation menu.

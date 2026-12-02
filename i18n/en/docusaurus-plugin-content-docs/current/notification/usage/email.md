@@ -5,6 +5,11 @@ title: Mail
 
 ### Sending an Email
 ```java
+
+import com.pulse.toolbox.notification.core.model.Channel;
+import com.pulse.toolbox.notification.core.model.Notification;
+
+
 Notification notification = Notification.builder()
         .channel(Channel.EMAIL)
         .recipient("customer@example.com")

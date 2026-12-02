@@ -1,44 +1,39 @@
----
-id: quick-start
-title: Getting Started
----
+# 🚀 Démarrage rapide
 
-# 🚀 Getting Started
+Ce guide vous accompagne depuis l'installation jusqu'à l'envoi de votre première notification en seulement quelques minutes.
 
-This guide walks you through the process from installation to your first notification in just a few minutes.
+À la fin de ce guide, vous aurez :
 
-By the end of this guide, you will have:
+✅ intégré Toolbox Notification dans une application Spring Boot ;
 
-✅ integrated Toolbox Notification into a Spring Boot application;
+✅ configuré un provider Email ;
 
-✅ configured an Email provider;
+✅ envoyé votre premier message ;
 
-✅ sent your first message;
-
-✅ retrieved the delivery result.
+✅ récupéré le résultat de l'envoi.
 
 ---
 
-## Prerequisites
+## Prérequis
 
-Before you begin, make sure you have:
+Avant de commencer, assurez-vous de disposer de :
 
-- Java 17 or later;
-- Spring Boot;
-- Maven;
-- an SMTP server (Gmail, Microsoft 365, or a corporate SMTP server).
+- Java 17 ou supérieur ;
+- Spring Boot ;
+- Maven ;
+- un serveur SMTP (Gmail, Microsoft 365 ou un serveur SMTP d'entreprise).
 
 ---
 
-## Retrieve and Build Toolbox Notification
+## Récupération et compilation du Toolbox Notification
 
-Start by cloning the project source code:
+Commencez par récupérer le code source du projet :
 
 ```bash
 git clone https://repository.pulse.mg/gitlab/toolbox-notification.git
 ```
 
-Move to the project root directory and run:
+Positionnez-vous à la racine du projet puis exécutez :
 
 ```bash
 mvn clean install
@@ -46,9 +41,9 @@ mvn clean install
 
 ---
 
-## Add Dependencies
+## Ajouter les dépendances
 
-Add the Starter and Email modules:
+Ajoutez le Starter et le module Email :
 
 ```xml
 <dependency>
@@ -66,9 +61,9 @@ Add the Starter and Email modules:
 
 ---
 
-## Configure the Email Provider
+## Configurer le provider Email
 
-In `application.yml`:
+Dans `application.yml` :
 
 ```yaml
 spring:
@@ -91,31 +86,36 @@ toolbox:
       from: ${SMTP_USER}
 ```
 
-:::tip Tip
+:::tip Astuce
 
-For Gmail, use an **Application Password** instead of your account password.
+Pour Gmail, utilisez un **mot de passe d'application** plutôt que le mot de passe principal de votre compte.
 
 :::
 
 ---
 
-## Create a Notification
+## Créer une notification
 
 ```java
+import com.pulse.toolbox.notification.core.model.Channel;
+import com.pulse.toolbox.notification.core.model.Notification;
+import com.pulse.toolbox.notification.core.service.NotificationService;
+import org.springframework.stereotype.Service;
+
 Notification notification =
         Notification.builder()
                 .channel(Channel.EMAIL)
                 .recipient("client@example.com")
-                .subject("Welcome")
-                .content("Hello and welcome to our platform.")
+                .subject("Bienvenue")
+                .content("Bonjour et bienvenue sur notre plateforme.")
                 .build();
 ```
 
 ---
 
-## Send the Notification
+## Envoyer la notification
 
-Inject `NotificationService`:
+Injectez `NotificationService` :
 
 ```java
 @Service
@@ -129,7 +129,7 @@ public class WelcomeService {
 }
 ```
 
-Then send the notification:
+Puis effectuez l'envoi :
 
 ```java
 List<NotificationResult> results =
@@ -138,7 +138,7 @@ List<NotificationResult> results =
 
 ---
 
-## Verify the Result
+## Vérifier le résultat
 
 ```java
 for (NotificationResult result : results) {
@@ -146,38 +146,38 @@ for (NotificationResult result : results) {
     switch (result.status()) {
 
         case SUCCESS ->
-                System.out.println("Notification accepted");
+                System.out.println("Notification acceptée");
 
         case FAILURE ->
-                System.out.println("Error: "
+                System.out.println("Erreur : "
                         + result.errorCode());
 
         case UNKNOWN ->
-                System.out.println("Uncertain result");
+                System.out.println("Résultat incertain");
     }
 }
 ```
 
 :::info
 
-A `SUCCESS` status indicates that the provider has accepted the delivery request.
+Un statut `SUCCESS` indique que le fournisseur a accepté la demande d'envoi.
 
-It does not guarantee that the message has been delivered or read by the recipient.
+Il ne garantit pas que le message a été reçu ou lu par le destinataire.
 
 :::
 
 ---
 
-## 🎉 Congratulations
+## 🎉 Félicitations
 
-Your application is now able to send Email notifications using Toolbox Notification.
+Votre application est désormais capable d'envoyer des notifications Email avec Toolbox Notification.
 
-### Next Steps
+### Étapes suivantes
 
-- Configure an SMS provider
-- Send an SMS
-- Use variables and templates
-- Add attachments
-- Manage multiple recipients
+- Configurer un provider SMS ;
+- Envoyer un SMS ;
+- Utiliser des variables et des templates ;
+- Ajouter des pièces jointes ;
+- Gérer plusieurs destinataires.
 
-👉 Continue with the **Configuration** or **Sending Notifications** section in the left navigation menu.
+👉 Continuez avec la section **Configuration** ou **Envoi de notifications** dans le menu de navigation de gauche.

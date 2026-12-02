@@ -7,6 +7,13 @@ title: Attachments
 An attachment is created from a file name, a MIME type, and the file content:
 
 ```java
+
+import com.pulse.toolbox.notification.core.model.Attachment;
+import org.springframework.core.io.ClassPathResource;
+import com.pulse.toolbox.notification.core.model.Channel;
+import com.pulse.toolbox.notification.core.model.Notification;
+
+
 Attachment attachment = new Attachment(
  "document.pdf",
  "application/pdf",

@@ -8,6 +8,13 @@ title: Pièces jointes
 Une pièce jointe se crée à partir d'un nom, d'un type MIME et du contenu du fichier :
 
 ```java
+
+import com.pulse.toolbox.notification.core.model.Attachment;
+import org.springframework.core.io.ClassPathResource;
+import com.pulse.toolbox.notification.core.model.Channel;
+import com.pulse.toolbox.notification.core.model.Notification;
+
+
 Attachment attachment = new Attachment(
         "document.pdf",
         "application/pdf",
