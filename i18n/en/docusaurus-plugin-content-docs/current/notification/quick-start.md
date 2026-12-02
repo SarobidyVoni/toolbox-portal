@@ -1,6 +1,6 @@
 ---
 id: quick-start
-title: Prise en main rapide
+title: Quick start
 ---
 
 # 🚀 Getting Started
